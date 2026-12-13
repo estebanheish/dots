@@ -2,12 +2,14 @@
 match.app_id = ["^pioneergame[.]exe$", "^steam_app_.*$", "^rocketleague[.]exe$"]
 default_workspace = "2"
 default_fullscreen = true
+vrr = "fullscreen"
 
 [[window_rule]]
 match.app_id = "^cs2$"
 default_workspace = "2"
 default_focused = false
 default_maximize = false
+vrr = "fullscreen"
 
 [[window_rule]]
 match.app_id = "^steam$"

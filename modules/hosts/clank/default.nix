@@ -78,6 +78,17 @@
     fileSystems."/".options = ["compress=zstd" "noatime"];
     zramSwap.enable = true;
 
+    # sched_ext CPU scheduler tuned for latency/gaming; on any failure the
+    # kernel falls back to its default scheduler on its own.
+    # Switch live with `scxctl` (e.g. `scxctl switch -m gaming`, `scxctl stop`).
+    services.scx-loader = {
+      enable = true;
+      config = {
+        default_sched = "scx_lavd";
+        default_mode = "Auto";
+      };
+    };
+
     # 7950X3D: V-Cache mode while a game runs under gamemode
     programs.gamemode.settings.custom = let
       x3d = mode:

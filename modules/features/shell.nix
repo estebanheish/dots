@@ -1,5 +1,6 @@
 {
   self,
+  inputs,
   config,
   ...
 }: {
@@ -9,7 +10,10 @@
       self.homeModules.yazi
       self.homeModules.broot
       self.homeModules.neovim
+      inputs.nix-index-database.homeModules.nix-index
     ];
+
+    programs.nix-index-database.comma.enable = true;
   };
 
   flake.nixosModules.shell = {

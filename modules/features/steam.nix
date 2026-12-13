@@ -9,6 +9,7 @@
     };
     environment.systemPackages = with pkgs; [
       SDL2
+      mangohud
     ];
 
     programs.gamemode.enable = true;
