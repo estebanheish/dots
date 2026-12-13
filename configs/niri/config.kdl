@@ -125,6 +125,10 @@ binds {
     Mod+R repeat=false { spawn-sh "noctalia msg panel-toggle launcher"; }
     Mod+V repeat=false { spawn-sh "noctalia msg panel-toggle clipboard"; }
 
+    // handy (speech to text)
+    Mod+Space repeat=false { spawn "handy" "--toggle-transcription"; }
+    Mod+Shift+Space repeat=false { spawn "handy" "--cancel"; }
+
     Mod+b { spawn "firefox"; }
     Super+A repeat=false { toggle-overview; }
 

@@ -1,5 +1,5 @@
 {self, ...}: {
-  flake.nixosModules.desktopApps = {pkgs, ...}: {
+  flake.nixosModules.desktopApps = {
     imports = [
       self.nixosModules.mpv
       self.nixosModules.firefox

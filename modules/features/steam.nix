@@ -10,5 +10,7 @@
     environment.systemPackages = with pkgs; [
       SDL2
     ];
+
+    programs.gamemode.enable = true;
   };
 }

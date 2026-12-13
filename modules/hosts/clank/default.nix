@@ -16,6 +16,7 @@
 
       self.nixosModules.common
       self.nixosModules.niri
+      self.nixosModules.umbriel
       self.nixosModules.shell
       self.nixosModules.direnv
       self.nixosModules.llamaswap
@@ -24,11 +25,9 @@
       self.nixosModules.syncthing
       self.nixosModules.steam
       self.nixosModules.ssh
-      # self.nixosModules.zed
       self.nixosModules.wooting
       self.nixosModules.zed
-      # self.nixosModules.nix-ld
-      # self.nixosModules.hostfile
+      # self.nixosModules.hostsfile
       self.nixosModules.archEmulation
       self.nixosModules.cli
       self.nixosModules.development
@@ -36,21 +35,24 @@
       self.nixosModules.hardwareAccess
       self.nixosModules.nh
       self.nixosModules.nix-ld
+      self.nixosModules.appimage
     ];
 
     home-manager.users.${config.username} = {
       home.stateVersion = "25.11";
+      home.pointerCursor.size = 36;
       home.packages = with pkgs; [
         telegram-desktop
         spotify
         # bitwarden-desktop
-        nvtopPackages.amd
+        nvtop
       ];
     };
 
     networking.hostName = "clank";
     networking.networkmanager.enable = true;
     networking.dhcpcd.enable = false;
+    networking.useDHCP = false;
     # networking.firewall = {
     #   allowedTCPPorts = [
     #     22
@@ -72,6 +74,21 @@
     boot.loader.efi.canTouchEfiVariables = true;
     # boot.kernelPackages = pkgs.linuxPackages_zen;
     boot.kernelPackages = pkgs.linuxPackages_latest;
+
+    fileSystems."/".options = ["compress=zstd" "noatime"];
+    zramSwap.enable = true;
+
+    # 7950X3D: V-Cache mode while a game runs under gamemode
+    programs.gamemode.settings.custom = let
+      x3d = mode:
+        pkgs.writeShellScript "x3d-${mode}" ''
+          echo ${mode} | /run/wrappers/bin/sudo ${pkgs.coreutils}/bin/tee \
+            /sys/bus/platform/drivers/amd_x3d_vcache/AMDI0101:00/amd_x3d_mode
+        '';
+    in {
+      start = "${x3d "cache"}";
+      end = "${x3d "frequency"}";
+    };
     system.stateVersion = "24.05";
   };
 

@@ -31,21 +31,37 @@ in {
               label = "Documents";
               path = "/home/${username}/Documents";
               devices = peers;
+              versioning = {
+                type = "staggered";
+                params.maxAge = toString (90 * 24 * 3600);
+              };
             };
             "Videos" = {
               label = "Videos";
               path = "/home/${username}/Videos";
               devices = peers;
+              versioning = {
+                type = "trashcan";
+                params.cleanoutDays = "30";
+              };
             };
             "Music" = {
               label = "Music";
               path = "/home/${username}/Music";
               devices = peers;
+              versioning = {
+                type = "trashcan";
+                params.cleanoutDays = "30";
+              };
             };
             "Pictures" = {
               label = "Pictures";
               path = "/home/${username}/Pictures";
               devices = peers;
+              versioning = {
+                type = "trashcan";
+                params.cleanoutDays = "30";
+              };
             };
           };
         };

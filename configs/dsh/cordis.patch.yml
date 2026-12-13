@@ -1,0 +1,36 @@
+- id: llm-pi-ai
+  name: "@deepseek-ai/dsh-llm-pi-ai"
+  config:
+    providers:
+      llama-swap:
+        displayName: llama-swap (local)
+        apiKeyEnv: LLAMA_SWAP_KEY
+        api: openai-completions
+        baseURL: http://127.0.0.1:11344/v1
+        timeoutMs: 1800000
+        streamIdleTimeoutMs: 600000
+        compat:
+          supportsStore: false
+          supportsDeveloperRole: false
+          supportsReasoningEffort: true
+          supportsUsageInStreaming: true
+          supportsStrictMode: false
+          maxTokensField: max_tokens
+          thinkingFormat: openai
+        models:
+          - id: qwen4-35b
+            name: Qwen4 35B-A3B (local)
+            contextWindow: 131072
+            reasoningEfforts:
+              "off": none
+              low: low
+              high: high
+              xhigh: xhigh
+          - id: qwen4-35b-uncensored
+            name: Qwen4 35B-A3B Uncensored (local)
+            contextWindow: 131072
+            reasoningEfforts:
+              "off": none
+              low: low
+              high: high
+              xhigh: xhigh

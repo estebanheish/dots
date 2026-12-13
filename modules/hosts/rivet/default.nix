@@ -16,6 +16,7 @@
       self.nixosModules.bluetooth
       self.nixosModules.syncthing
       self.nixosModules.niri
+      self.nixosModules.umbriel
       self.nixosModules.shell
       # self.nixosModules.hostsfile
 
@@ -37,7 +38,6 @@
     };
 
     networking.hostName = "rivet";
-    console.keyMap = "colemak";
 
     networking.networkmanager.enable = true;
     # networking.firewall = {

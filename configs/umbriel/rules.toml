@@ -1,0 +1,30 @@
+[[window_rule]]
+match.app_id = ["^pioneergame[.]exe$", "^steam_app_.*$", "^rocketleague[.]exe$"]
+default_workspace = "2"
+default_fullscreen = true
+
+[[window_rule]]
+match.app_id = "^cs2$"
+default_workspace = "2"
+default_focused = false
+default_maximize = false
+
+[[window_rule]]
+match.app_id = "^steam$"
+default_workspace = "4"
+default_focused = false
+default_maximize = false
+
+[[window_rule]]
+match.app_id = "^[sS]potify$"
+default_workspace = "8"
+
+[[window_rule]]
+match.app_id = ["^discord$", "^vesktop$"]
+default_workspace = "9"
+
+[[window_rule]]
+match.app_id = ["^larp[.]exe$", "^game_scarlett_master[.]exe$"]
+default_workspace = "2"
+default_fullscreen = true
+vrr = "fullscreen"

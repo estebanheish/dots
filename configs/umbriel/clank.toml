@@ -1,0 +1,63 @@
+[output."LG Electronics LG ULTRAGEAR+ 409NTSU7N942"]
+mode = "3840x2160@144.050"
+# mode = "3840x2160@240.084"
+# mode = "1920x1080@480"
+scale = 1.0
+transform = "normal"
+position = [3840, 0]
+focus_at_startup = true
+# gaming (disabled: VRR toggling on fullscreen makes YouTube blink)
+# vrr = "fullscreen"
+# tearing = true
+# hdr = "auto"
+
+[general]
+xwayland_primary_output = "LG Electronics LG ULTRAGEAR+ 409NTSU7N942"
+
+[output."LG Electronics LG HDR 4K 204NTGYHG007"]
+# enabled = false
+mode = "3840x2160@60"
+scale = 1.0
+transform = "normal"
+position = [0, 0]
+
+[[workspace]]
+name = "1"
+home_output = "LG Electronics LG ULTRAGEAR+ 409NTSU7N942"
+layout.mode = "master"
+
+[[workspace]]
+name = "2"
+home_output = "LG Electronics LG ULTRAGEAR+ 409NTSU7N942"
+
+[[workspace]]
+name = "3"
+home_output = "LG Electronics LG ULTRAGEAR+ 409NTSU7N942"
+
+[[workspace]]
+name = "4"
+home_output = "LG Electronics LG ULTRAGEAR+ 409NTSU7N942"
+
+[[workspace]]
+name = "5"
+home_output = "LG Electronics LG ULTRAGEAR+ 409NTSU7N942"
+
+[[workspace]]
+name = "6"
+home_output = "LG Electronics LG ULTRAGEAR+ 409NTSU7N942"
+
+[[workspace]]
+name = "7"
+home_output = "LG Electronics LG HDR 4K 204NTGYHG007"
+
+[[workspace]]
+name = "8"
+home_output = "LG Electronics LG HDR 4K 204NTGYHG007"
+layout.mode = "scrolling"
+
+[[workspace]]
+name = "9"
+home_output = "LG Electronics LG HDR 4K 204NTGYHG007"
+
+[input.cursor]
+size = 36

@@ -1,0 +1,303 @@
+[include]
+files = ["rules.toml", "profile.toml"]
+
+[include.optional]
+files = ["noctalia.toml"]
+
+[general]
+show_cheatsheet = false
+
+[animation]
+enabled = false
+
+[appearance]
+border_width = 4
+corner_radius = 0
+
+# tabbed columns (Mod+K): niri-style thin bar on the left instead of title tabs
+[appearance.tab_bar]
+style = "indicator"
+position = "left"
+height = 6
+gap = 4
+corner_radius = 2
+
+# ==============================================================================
+# Input
+
+[input.keyboard]
+layout = "us"
+variant = "colemak"
+repeat_delay = 200
+repeat_rate = 45
+
+[input.mouse]
+accel_profile = "flat"
+sensitivity = 0.15
+
+[input.touchpad]
+tap = true
+natural_scroll = true
+
+[input.cursor]
+hide_when_typing = true
+hide_timeout_ms = 3000
+follows_focus = true
+
+[input.focus]
+follows_mouse = "sloppy"
+follows_mouse_max_scroll = 0.0
+
+# ==============================================================================
+# Layout
+
+[layout]
+mode = "scrolling"
+gap = 16
+extent_presets = [0.333, 0.5, 0.667]
+
+[layout.scrolling]
+default_extent_fraction = 0.5
+center_focused = "never"
+center_underfull_strip = true
+
+[layout.master]
+default_width_fraction = 0.5
+new_on_top = false
+
+# ==============================================================================
+# Window and layer rules
+
+[[window_rule]]
+match.app_id = "firefox$"
+match.title = "^Picture-in-Picture$"
+default_floating = true
+
+[[window_rule]]
+match.app_id = "^dev[.]noctalia[.]Noctalia$"
+default_floating = true
+
+# block out from screen capture
+[[window_rule]]
+match.app_id = [
+  "^org[.]keepassxc[.]KeePassXC$",
+  "^org[.]gnome[.]World[.]Secrets$",
+  "^org[.]telegram[.]desktop$",
+  "^vesktop$",
+  "^discord$",
+  "^Bitwarden$",
+]
+block_capture = true
+
+[[layer_rule]]
+match.namespace = ["^notifications$", "^noctalia-notification"]
+block_capture = true
+
+# ==============================================================================
+# Keybinds
+
+[keybinds]
+"Mod+Shift+Slash" = "cheatsheet-toggle"
+"Mod+Return" = "spawn foot"
+
+# noctalia
+"Mod+R" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+"Mod+V" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
+"Mod+G" = "spawn noctalia msg bar-toggle"
+"Mod+M" = "spawn noctalia msg notification-dnd-toggle"
+"Mod+Shift+M" = "spawn noctalia msg notification-clear-active"
+"Mod+T" = "spawn noctalia msg window-switcher hold output"
+"Mod+Shift+T" = "spawn noctalia msg window-switcher hold output reverse"
+
+# handy (speech to text)
+"Mod+Space" = { action = "spawn handy --toggle-transcription", repeat = false }
+"Mod+Shift+Space" = { action = "spawn handy --cancel", repeat = false }
+
+# scratchpad
+"Mod+S" = { action = "scratchpad-toggle main", repeat = false }
+"Mod+Shift+S" = { action = "window-move-to-scratchpad main", repeat = false }
+"Mod+Ctrl+S" = { action = "window-restore-from-scratchpad main", repeat = false }
+"Mod+Tab" = "scratchpad-focus-next main"
+
+"Mod+B" = "spawn firefox"
+"Mod+A" = { action = "overview-toggle", repeat = false }
+"Mod+Shift+A" = { action = "overview-toggle spread", repeat = false }
+"Mod+L" = { action = "workspace-set-layout toggle scrolling master", repeat = false }
+"Mod+Shift+L" = "layout-master-count-increase"
+"Mod+Ctrl+L" = "layout-master-count-decrease"
+
+# audio, media, brightness
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"XF86AudioMicMute" = { action = "spawn noctalia msg mic-mute", allow_when_locked = true, repeat = false }
+"Shift+XF86AudioMute" = { action = "spawn noctalia msg mic-mute", allow_when_locked = true, repeat = false }
+"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
+"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
+"XF86AudioPause" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86MonBrightnessUp" = "spawn noctalia msg brightness-up"
+"XF86MonBrightnessDown" = "spawn noctalia msg brightness-down"
+
+# screenshots
+"Print" = "spawn noctalia msg screenshot-region"
+"Ctrl+Print" = "spawn noctalia msg screenshot-fullscreen pick"
+"Alt+Print" = "spawn noctalia msg screenshot-window"
+
+"Mod+Escape" = "window-close"
+
+# focus
+"Mod+Left" = "window-focus-or-output-left"
+"Mod+Down" = "window-focus-or-workspace-down"
+"Mod+Up" = "window-focus-or-workspace-up"
+"Mod+Right" = "window-focus-or-output-right"
+"Mod+H" = "window-focus-or-output-left"
+"Mod+N" = "window-focus-or-workspace-down"
+"Mod+E" = "window-focus-or-workspace-up"
+"Mod+I" = "window-focus-or-output-right"
+
+"Mod+Shift+Left" = "window-move-or-output-left"
+"Mod+Shift+Down" = "window-move-or-workspace-down"
+"Mod+Shift+Up" = "window-move-or-workspace-up"
+"Mod+Shift+Right" = "window-move-or-output-right"
+"Mod+Shift+H" = "window-move-or-output-left"
+"Mod+Shift+N" = "window-move-or-workspace-down"
+"Mod+Shift+E" = "window-move-or-workspace-up"
+"Mod+Shift+I" = "window-move-or-output-right"
+
+"Mod+Home" = "column-focus-first"
+"Mod+End" = "column-focus-last"
+"Mod+Shift+Home" = "column-move-to-first"
+"Mod+Shift+End" = "column-move-to-last"
+
+# outputs
+"Mod+Ctrl+Left" = "output-focus-left"
+"Mod+Ctrl+Down" = "output-focus-down"
+"Mod+Ctrl+Up" = "output-focus-up"
+"Mod+Ctrl+Right" = "output-focus-right"
+"Mod+Ctrl+H" = "output-focus-left"
+"Mod+Ctrl+N" = "output-focus-down"
+"Mod+Ctrl+E" = "output-focus-up"
+"Mod+Ctrl+I" = "output-focus-right"
+
+"Mod+Shift+Ctrl+Left" = "column-move-to-output-left"
+"Mod+Shift+Ctrl+Down" = "column-move-to-output-down"
+"Mod+Shift+Ctrl+Up" = "column-move-to-output-up"
+"Mod+Shift+Ctrl+Right" = "column-move-to-output-right"
+"Mod+Shift+Ctrl+H" = "column-move-to-output-left"
+"Mod+Shift+Ctrl+N" = "column-move-to-output-down"
+"Mod+Shift+Ctrl+E" = "column-move-to-output-up"
+"Mod+Shift+Ctrl+I" = "column-move-to-output-right"
+
+# move the whole workspace to the other monitor
+"Mod+Alt+Left" = "workspace-move-to-output-left"
+"Mod+Alt+Right" = "workspace-move-to-output-right"
+"Mod+Alt+H" = "workspace-move-to-output-left"
+"Mod+Alt+I" = "workspace-move-to-output-right"
+
+# swap what both monitors are showing
+"Mod+Ctrl+Period" = "workspace-swap-active-output-next"
+
+# workspaces
+"Mod+Page_Down" = "workspace-next"
+"Mod+Page_Up" = "workspace-previous"
+"Mod+Ctrl+Page_Down" = "column-move-to-workspace-next"
+"Mod+Ctrl+Page_Up" = "column-move-to-workspace-previous"
+"Mod+Shift+Page_Down" = "workspace-move-down"
+"Mod+Shift+Page_Up" = "workspace-move-up"
+
+"Mod+WheelDown" = { action = "workspace-next", cooldown_ms = 150 }
+"Mod+WheelUp" = { action = "workspace-previous", cooldown_ms = 150 }
+"Mod+Ctrl+WheelDown" = "zoom-out"
+"Mod+Ctrl+WheelUp" = "zoom-in"
+"Mod+Ctrl+0" = "zoom-reset"
+"Mod+WheelRight" = "window-focus-right"
+"Mod+WheelLeft" = "window-focus-left"
+"Mod+Ctrl+WheelRight" = "column-move-right"
+"Mod+Ctrl+WheelLeft" = "column-move-left"
+"Mod+Shift+WheelDown" = "window-focus-right"
+"Mod+Shift+WheelUp" = "window-focus-left"
+"Mod+Ctrl+Shift+WheelDown" = "column-move-right"
+"Mod+Ctrl+Shift+WheelUp" = "column-move-left"
+
+"Mod+1" = "workspace-switch 1"
+"Mod+2" = "workspace-switch 2"
+"Mod+3" = "workspace-switch 3"
+"Mod+4" = "workspace-switch 4"
+"Mod+5" = "workspace-switch 5"
+"Mod+6" = "workspace-switch 6"
+"Mod+7" = "workspace-switch 7"
+"Mod+8" = "workspace-switch 8"
+"Mod+9" = "workspace-switch 9"
+"Mod+Shift+1" = "column-move-to-workspace 1"
+"Mod+Shift+2" = "column-move-to-workspace 2"
+"Mod+Shift+3" = "column-move-to-workspace 3"
+"Mod+Shift+4" = "column-move-to-workspace 4"
+"Mod+Shift+5" = "column-move-to-workspace 5"
+"Mod+Shift+6" = "column-move-to-workspace 6"
+"Mod+Shift+7" = "column-move-to-workspace 7"
+"Mod+Shift+8" = "column-move-to-workspace 8"
+"Mod+Shift+9" = "column-move-to-workspace 9"
+"Mod+Ctrl+1" = "window-move-to-workspace-silent 1"
+"Mod+Ctrl+2" = "window-move-to-workspace-silent 2"
+"Mod+Ctrl+3" = "window-move-to-workspace-silent 3"
+"Mod+Ctrl+4" = "window-move-to-workspace-silent 4"
+"Mod+Ctrl+5" = "window-move-to-workspace-silent 5"
+"Mod+Ctrl+6" = "window-move-to-workspace-silent 6"
+"Mod+Ctrl+7" = "window-move-to-workspace-silent 7"
+"Mod+Ctrl+8" = "window-move-to-workspace-silent 8"
+"Mod+Ctrl+9" = "window-move-to-workspace-silent 9"
+"Mod+Grave" = "window-focus-last"
+
+# pull workspace to current monitor (xmonad-style), send back home
+"Mod+Alt+1" = "workspace-switch 1 --pull"
+"Mod+Alt+2" = "workspace-switch 2 --pull"
+"Mod+Alt+3" = "workspace-switch 3 --pull"
+"Mod+Alt+4" = "workspace-switch 4 --pull"
+"Mod+Alt+5" = "workspace-switch 5 --pull"
+"Mod+Alt+6" = "workspace-switch 6 --pull"
+"Mod+Alt+7" = "workspace-switch 7 --pull"
+"Mod+Alt+8" = "workspace-switch 8 --pull"
+"Mod+Alt+9" = "workspace-switch 9 --pull"
+"Mod+Alt+Grave" = "workspace-return-home --all"
+
+# columns
+"Mod+Comma" = "window-consume-or-expel-left"
+"Mod+Period" = "window-consume-or-expel-right"
+"Mod+Shift+Comma" = "window-swap-left"
+"Mod+Shift+Period" = "window-swap-right"
+"Mod+K" = "column-toggle-tabbed"
+
+# sizes
+"Mod+O" = "window-cycle-primary-extent"
+"Mod+Apostrophe" = "window-cycle-secondary-extent"
+"Mod+Shift+Apostrophe" = "window-set-secondary-extent 1.0"
+"Mod+Equal" = "window-modify-primary-extent -0.1"
+"Mod+Minus" = "window-modify-primary-extent 0.1"
+"Mod+Shift+Equal" = "window-modify-secondary-extent -0.1"
+"Mod+Shift+Minus" = "window-modify-secondary-extent 0.1"
+
+"Mod+F" = "window-toggle-maximize"
+"Mod+Shift+F" = "window-toggle-fullscreen"
+"Mod+Ctrl+F" = "window-toggle-windowed-fullscreen"
+"Mod+P" = "window-toggle-pinned"
+"Mod+Z" = "column-center"
+"Mod+Shift+Z" = "window-center"
+
+"Mod+X" = "window-toggle-floating"
+"Mod+Shift+X" = "window-focus-switch-floating"
+
+# session
+"Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
+"Ctrl+Alt+Return" = "session-quit"
+"Ctrl+Alt+Shift+Return" = "dpms-off"
+
+# scratchpad (Mod+S): tiled in scrolling instead of floating
+# ("default" is reserved, so the keybinds point at this named one)
+[[scratchpad]]
+name = "main"
+layout.mode = "scrolling"
+
+# Mod+N on the workspace you're already on jumps back to the previous one
+[workspaces]
+back_and_forth = true

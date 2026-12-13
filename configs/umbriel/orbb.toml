@@ -1,0 +1,38 @@
+[output."LG Electronics LG ULTRAGEAR+ 409NTSU7N942"]
+mode = "3840x2160@120.000"
+scale = 1.0
+transform = "normal"
+position = [0, 0]
+focus_at_startup = true
+vrr = "disabled"
+
+[[window_rule]]
+match.app_id = ["^mpv$", "^pioneergame[.]exe$", "^steam_app_.*$", "^rocketleague[.]exe$"]
+vrr = "always"
+
+[[workspace]]
+name = "1"
+
+[[workspace]]
+name = "2"
+
+[[workspace]]
+name = "3"
+
+[[workspace]]
+name = "4"
+
+[[workspace]]
+name = "5"
+
+[[workspace]]
+name = "6"
+
+[[workspace]]
+name = "7"
+
+[[workspace]]
+name = "8"
+
+[[workspace]]
+name = "9"

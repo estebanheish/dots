@@ -17,6 +17,7 @@
       self.nixosModules.pipewire
       self.nixosModules.bluetooth
       self.nixosModules.niri
+      self.nixosModules.umbriel
       self.nixosModules.shell
       self.nixosModules.syncthing
       # self.nixosModules.hostsfile
@@ -42,7 +43,7 @@
 
         # linuxKernel.packages.linux_zen.perf
         typst
-        nvtopPackages.amd
+        nvtop
         smartcat
       ];
       home.stateVersion = "25.11";

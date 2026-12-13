@@ -6,6 +6,7 @@
   flake.homeModules.nushell = {
     pkgs,
     lib,
+    options,
     ...
   }: let
     inherit (pkgs) nu_scripts;
@@ -13,11 +14,15 @@
   in {
     home.packages = [pkgs.nufmt];
 
-    programs.nushell = {
-      enable = true;
-      package = pkgs.nushell;
-      extraConfig = lib.mkBefore (builtins.readFile ../../configs/nushell/config.nu);
-    };
+    programs.nushell =
+      {
+        enable = true;
+        package = pkgs.nushell;
+        extraConfig = lib.mkBefore (builtins.readFile ../../configs/nushell/config.nu);
+      }
+      // lib.optionalAttrs (options.programs.nushell ? loadSessionVariables) {
+        loadSessionVariables = true;
+      };
 
     programs.zoxide = {
       enable = true;

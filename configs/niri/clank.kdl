@@ -1,12 +1,12 @@
 output "LG Electronics LG ULTRAGEAR+ 409NTSU7N942" {
     // mode "3840x2160@240.084"
-    mode "3840x2160@120"
+    mode "3840x2160@144"
     // mode "1920x1080@480.170"
     scale 1
     transform "normal"
     position x=0 y=0
     focus-at-startup
-    variable-refresh-rate on-demand=true
+    // variable-refresh-rate on-demand=true
 }
 
 output "LG Electronics LG HDR 4K 204NTGYHG007" {

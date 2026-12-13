@@ -1,5 +1,5 @@
 {config, ...}: {
-  flake.nixosModules.nh = {user, ...}: {
+  flake.nixosModules.nh = {
     programs.nh = {
       enable = true;
       clean.enable = true;

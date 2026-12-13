@@ -13,13 +13,12 @@
     i18n.supportedLocales = ["en_US.UTF-8/UTF-8"];
     console.keyMap = "colemak";
 
-    services.xserver = {
-      xkb = {
-        layout = "us";
-        variant = "colemak";
-        options = "grp:win_space_toggle";
-      };
+    services.xserver.xkb = {
+      layout = "us";
+      variant = "colemak";
     };
+
+    environment.shells = [pkgs.nushell];
 
     home-manager = {
       useGlobalPkgs = true;
@@ -38,22 +37,14 @@
     };
     users.users.root.initialPassword = "hola";
 
-    nixpkgs = {
-      config = {
-        allowUnfree = true;
-      };
-      # overlays = [
-      #   outputs.overlays.additions
-      #   outputs.overlays.modifications
-      #   outputs.overlays.stable-packages
-      #   outputs.overlays.master-packages
-      # ];
-    };
+    nixpkgs.config.allowUnfree = true;
 
     nix = {
       optimise.automatic = true;
-      settings.trusted-users = ["@wheel"];
-      extraOptions = "experimental-features = nix-command flakes";
+      settings = {
+        experimental-features = ["nix-command" "flakes"];
+        trusted-users = ["@wheel"];
+      };
     };
 
     security.sudo-rs = {
