@@ -29,6 +29,18 @@
 
     services.fwupd.enable = true;
 
+    # Maple Mono NF for terminal/code (nerd icons included), Space Grotesk for UI
+    fonts = {
+      packages = [
+        pkgs.maple-mono.NF
+        (pkgs.google-fonts.override {fonts = ["SpaceGrotesk"];})
+      ];
+      fontconfig.defaultFonts = {
+        monospace = ["Maple Mono NF"];
+        sansSerif = ["Space Grotesk"];
+      };
+    };
+
     security.polkit.enable = true;
     services.gnome.gnome-keyring.enable = true;
     services.gvfs.enable = true;
@@ -55,11 +67,25 @@
 
       # video / audio
       "video/mp4" = "mpv.desktop";
+      # newer shared-mime-info names mkv "video/matroska"; keep the old x- alias too
+      "video/matroska" = "mpv.desktop";
       "video/x-matroska" = "mpv.desktop";
       "video/webm" = "mpv.desktop";
+      "video/quicktime" = "mpv.desktop";
+      "video/x-msvideo" = "mpv.desktop";
+      "video/mpeg" = "mpv.desktop";
+      "video/mp2t" = "mpv.desktop";
       "audio/mpeg" = "mpv.desktop";
       "audio/flac" = "mpv.desktop";
       "audio/ogg" = "mpv.desktop";
+      "audio/opus" = "mpv.desktop";
+      "audio/x-opus+ogg" = "mpv.desktop";
+      "audio/vnd.wave" = "mpv.desktop";
+      "audio/mp4" = "mpv.desktop";
+      "audio/aac" = "mpv.desktop";
+      "audio/wav" = "mpv.desktop";
+      "audio/x-wav" = "mpv.desktop";
+      "audio/matroska" = "mpv.desktop";
 
       # pdf
       "application/pdf" = "org.pwmt.zathura-pdf-mupdf.desktop";
@@ -101,7 +127,6 @@
 
       home.packages = with pkgs; [
         wl-clipboard
-        monaspace
         wev
         pwvucontrol
         bluetui

@@ -16,6 +16,10 @@
           custom_palette = true;
           color_scheme_path = "${config.xdg.configHome}/${qtct}/colors/noctalia.conf";
         };
+        Fonts = {
+          general = ''"Space Grotesk,11"'';
+          fixed = ''"Maple Mono NF,11"'';
+        };
       };
     in {
       dconf.settings = {
@@ -28,6 +32,10 @@
         theme = {
           name = "adw-gtk3-dark";
           package = pkgs.adw-gtk3;
+        };
+        font = {
+          name = "Space Grotesk";
+          size = 11;
         };
         gtk3.extraConfig.gtk-application-prefer-dark-theme = 1;
         gtk4.extraConfig.gtk-application-prefer-dark-theme = 1;

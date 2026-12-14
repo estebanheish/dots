@@ -1,6 +1,6 @@
 {
   "terminal": {
-    "font_family": "Monaspace Krypton"
+    "font_family": "Maple Mono NF"
   },
   "icon_theme": {
     "mode": "light",
@@ -32,7 +32,8 @@
       "default_mode": "full-access"
     }
   },
-  "buffer_font_family": "Monaspace Argon",
+  "buffer_font_family": "Maple Mono NF",
+  "ui_font_family": "Space Grotesk",
   "agent_buffer_font_size": 18.0,
   "buffer_font_weight": 400.0,
   "show_edit_predictions": false,

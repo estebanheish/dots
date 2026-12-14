@@ -1,4 +1,5 @@
 $env.config.show_banner = false
+$env.config.table.mode = "none"
 $env.config.rm.always_trash = true
 $env.config.filesize.unit = "metric"
 $env.config.cursor_shape.vi_insert = "line"
