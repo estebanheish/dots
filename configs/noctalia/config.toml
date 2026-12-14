@@ -84,7 +84,7 @@ source = "wallpaper"
 wallpaper_scheme = "m3-tonal-spot"
 
 [theme.templates]
-builtin_ids = ["luciole", "umbriel", "gtk3", "gtk4", "qt"]
+builtin_ids = ["luciole", "umbriel", "niri", "gtk3", "gtk4", "qt"]
 community_ids = []
 enable_builtin_templates = true
 enable_community_templates = false
@@ -107,10 +107,6 @@ output_path = "$XDG_CONFIG_HOME/foot/themes/noctalia"
 [theme.templates.user.broot]
 input_path = "$XDG_CONFIG_HOME/noctalia/templates/broot.hjson"
 output_path = "$XDG_CONFIG_HOME/broot/skins/noctalia.hjson"
-
-[theme.templates.user.niri-custom]
-input_path = "$XDG_CONFIG_HOME/noctalia/templates/niri"
-output_path = "$XDG_CONFIG_HOME/niri/noctalia.kdl"
 
 # yazi: own flavor instead of the community one (distinct hover block and file kinds)
 [theme.templates.user.yazi]

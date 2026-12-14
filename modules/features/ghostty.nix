@@ -3,13 +3,13 @@
   config,
   ...
 }: {
-  # Same font, padding and github-dark colors as foot.
+  # Same font and padding as foot (github-dark colors: no noctalia on macOS).
   flake.homeModules.ghostty = {
     pkgs,
     lib,
     ...
   }: {
-    home.packages = [pkgs.monaspace];
+    home.packages = [pkgs.maple-mono.NF];
     programs.ghostty = {
       enable = true;
       package =
@@ -17,7 +17,7 @@
         then pkgs.ghostty-bin
         else pkgs.ghostty;
       settings = {
-        font-family = "Monaspace Krypton";
+        font-family = "Maple Mono NF";
         font-size = lib.mkDefault 13;
         window-padding-x = 8;
         window-padding-y = 8;

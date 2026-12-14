@@ -90,7 +90,7 @@
       '';
     };
     # ripdrag (for the drag plugin) is Linux only.
-    home.packages = [pkgs.nerd-fonts.inconsolata] ++ lib.optional pkgs.stdenv.hostPlatform.isLinux pkgs.ripdrag;
+    home.packages = lib.optionals pkgs.stdenv.hostPlatform.isLinux [pkgs.ripdrag];
   };
 
   flake.nixosModules.yazi = {
