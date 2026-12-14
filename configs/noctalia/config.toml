@@ -83,15 +83,40 @@ source = "wallpaper"
 wallpaper_scheme = "m3-tonal-spot"
 
 [theme.templates]
-builtin_ids = []
+builtin_ids = ["luciole", "umbriel", "gtk3", "gtk4", "qt"]
 community_ids = []
-enable_builtin_templates = false
+enable_builtin_templates = true
 enable_community_templates = false
+
+# own templates (configs/noctalia/templates): same Material roles everywhere,
+# hovered/selected row = primary_container block
+[theme.templates.user.lazygit]
+input_path = "$XDG_CONFIG_HOME/noctalia/templates/lazygit.yml"
+output_path = "$XDG_CONFIG_HOME/lazygit/config.yml"
+
+[theme.templates.user.zathura]
+input_path = "$XDG_CONFIG_HOME/noctalia/templates/zathurarc"
+output_path = "$XDG_CONFIG_HOME/zathura/noctaliarc"
+
+# foot: own template (Material roles as ANSI colors) instead of the builtin one
+[theme.templates.user.foot]
+input_path = "$XDG_CONFIG_HOME/noctalia/templates/foot.ini"
+output_path = "$XDG_CONFIG_HOME/foot/themes/noctalia"
+
+[theme.templates.user.broot]
+input_path = "$XDG_CONFIG_HOME/noctalia/templates/broot.hjson"
+output_path = "$XDG_CONFIG_HOME/broot/skins/noctalia.hjson"
 
 [theme.templates.user.niri-custom]
 input_path = "$XDG_CONFIG_HOME/noctalia/templates/niri"
 output_path = "$XDG_CONFIG_HOME/niri/noctalia.kdl"
 
-[theme.templates.user.umbriel-custom]
-input_path = "$XDG_CONFIG_HOME/noctalia/templates/umbriel"
-output_path = "$XDG_CONFIG_HOME/umbriel/noctalia.toml"
+# yazi: own flavor instead of the community one (distinct hover block and file kinds)
+[theme.templates.user.yazi]
+input_path = "$XDG_CONFIG_HOME/noctalia/templates/yazi.toml"
+output_path = "$XDG_CONFIG_HOME/yazi/flavors/noctalia.yazi/flavor.toml"
+post_hook = "ya emit-to 0 app:theme >/dev/null 2>&1 || true"
+
+[theme.templates.user.yazi-syntax]
+input_path = "$XDG_CONFIG_HOME/noctalia/templates/yazi.tmTheme"
+output_path = "$XDG_CONFIG_HOME/yazi/flavors/noctalia.yazi/tmtheme.xml"

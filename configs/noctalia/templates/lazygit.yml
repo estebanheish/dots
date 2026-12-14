@@ -1,0 +1,32 @@
+# lazygit config rendered by noctalia (-> ~/.config/lazygit/config.yml).
+# The whole file is generated: put any other lazygit settings here, not in the output.
+# Diff/graph colors come from the terminal palette (foot template).
+gui:
+  theme:
+    activeBorderColor:
+      - "{{colors.primary.default.hex}}"
+      - bold
+    inactiveBorderColor:
+      - "{{colors.outline_variant.default.hex}}"
+    searchingActiveBorderColor:
+      - "{{colors.tertiary.default.hex}}"
+      - bold
+    optionsTextColor:
+      - "{{colors.secondary.default.hex}}"
+    # same "hovered row" block as yazi/broot
+    selectedLineBgColor:
+      - "{{colors.primary_container.default.hex}}"
+    inactiveViewSelectedLineBgColor:
+      - "{{colors.surface_container_high.default.hex}}"
+    cherryPickedCommitFgColor:
+      - "{{colors.on_tertiary.default.hex}}"
+    cherryPickedCommitBgColor:
+      - "{{colors.tertiary.default.hex}}"
+    markedBaseCommitFgColor:
+      - "{{colors.on_secondary.default.hex}}"
+    markedBaseCommitBgColor:
+      - "{{colors.secondary.default.hex}}"
+    unstagedChangesColor:
+      - "{{colors.error.default.hex}}"
+    defaultFgColor:
+      - "{{colors.on_surface.default.hex}}"

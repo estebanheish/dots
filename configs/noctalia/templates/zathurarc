@@ -1,0 +1,37 @@
+# zathura colors rendered by noctalia (-> ~/.config/zathura/noctaliarc,
+# included from zathura.nix). recolor (dark mode for PDFs) maps the page's
+# white to the background and its black to the text color.
+set default-bg              "{{colors.surface.default.hex}}"
+set default-fg              "{{colors.on_surface.default.hex}}"
+set recolor-lightcolor      "{{colors.surface.default.hex}}"
+set recolor-darkcolor       "{{colors.on_surface.default.hex}}"
+
+set statusbar-bg            "{{colors.surface_container.default.hex}}"
+set statusbar-fg            "{{colors.on_surface_variant.default.hex}}"
+set inputbar-bg             "{{colors.surface_container.default.hex}}"
+set inputbar-fg             "{{colors.on_surface.default.hex}}"
+
+set notification-bg         "{{colors.surface_container_high.default.hex}}"
+set notification-fg         "{{colors.on_surface.default.hex}}"
+set notification-error-bg   "{{colors.error.default.hex}}"
+set notification-error-fg   "{{colors.on_error.default.hex}}"
+set notification-warning-bg "{{colors.tertiary.default.hex}}"
+set notification-warning-fg "{{colors.on_tertiary.default.hex}}"
+
+# table of contents (Tab): hovered entry = primary_container block, like yazi/broot
+set index-bg                "{{colors.surface.default.hex}}"
+set index-fg                "{{colors.on_surface.default.hex}}"
+set index-active-bg         "{{colors.primary_container.default.hex}}"
+set index-active-fg         "{{colors.on_primary_container.default.hex}}"
+
+# search matches
+set highlight-color         "rgba({{colors.tertiary.default.rgb_csv}}, 0.35)"
+set highlight-active-color  "rgba({{colors.primary.default.rgb_csv}}, 0.45)"
+set highlight-fg            "{{colors.on_primary.default.hex}}"
+
+set completion-bg           "{{colors.surface_container.default.hex}}"
+set completion-fg           "{{colors.on_surface.default.hex}}"
+set completion-group-bg     "{{colors.surface_container_high.default.hex}}"
+set completion-group-fg     "{{colors.secondary.default.hex}}"
+set completion-highlight-bg "{{colors.primary_container.default.hex}}"
+set completion-highlight-fg "{{colors.on_primary_container.default.hex}}"

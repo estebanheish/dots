@@ -10,13 +10,17 @@
   }: let
     linuxOnly = lib.optionals pkgs.stdenv.hostPlatform.isLinux;
   in {
+    programs.bat = {
+      enable = true;
+      config.theme = "ansi";
+    };
+
     home.packages = with pkgs;
       [
         # Files and navigation
         file
         fd
         ripgrep
-        bat
         tree
 
         # Storage and system inspection

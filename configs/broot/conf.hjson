@@ -149,19 +149,15 @@
 		verbs.hjson
         movement.hjson
 
-        # This file contains the skin to use when the terminal
-        # is dark (or when this couldn't be determined)
+        # skin for any terminal background
 		{
 			luma: [
 				dark
+				light
 				unknown
 			]
-			file: skins/native-16.hjson
-		}
-        # This skin is imported when your terminal is light
-		{
-			luma: light
-			file: white-skin.hjson
+			# rendered by noctalia (configs/noctalia/templates/broot.hjson)
+			file: skins/noctalia.hjson
 		}
 	]
 }

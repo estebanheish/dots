@@ -1,0 +1,95 @@
+###############################################################
+# broot skin rendered by noctalia from the wallpaper palette
+# (-> ~/.config/broot/skins/noctalia.hjson). Same roles as the
+# foot/yazi templates: hovered line = primary_container block.
+###############################################################
+
+skin: {
+    default: rgb({{colors.on_surface.default.rgb_csv}}) none
+    file: rgb({{colors.on_surface.default.rgb_csv}}) none
+    directory: rgb({{colors.secondary.default.rgb_csv}}) none bold
+    parent: rgb({{colors.secondary_fixed_dim.default.rgb_csv}}) none bold
+    exe: rgb({{colors.tertiary_fixed_dim.default.rgb_csv}}) none bold
+    link: rgb({{colors.primary_fixed_dim.default.rgb_csv}}) none italic
+    sparse: rgb({{colors.secondary.default.rgb_csv}}) none
+    pruning: rgb({{colors.outline.default.rgb_csv}}) none italic
+    tree: rgb({{colors.outline_variant.default.rgb_csv}}) none
+    file_error: rgb({{colors.error.default.rgb_csv}}) none
+
+    selected_line: none rgb({{colors.primary_container.default.rgb_csv}})
+    char_match: rgb({{colors.tertiary.default.rgb_csv}}) none bold underlined
+    content_extract: rgb({{colors.on_surface_variant.default.rgb_csv}}) none
+    content_match: rgb({{colors.tertiary.default.rgb_csv}}) none bold underlined
+    input: rgb({{colors.on_surface.default.rgb_csv}}) none
+
+    count: rgb({{colors.tertiary.default.rgb_csv}}) none
+    dates: rgb({{colors.on_surface_variant.default.rgb_csv}}) none
+    owner: rgb({{colors.secondary_fixed_dim.default.rgb_csv}}) none
+    group: rgb({{colors.secondary_fixed_dim.default.rgb_csv}}) none
+    perm__: rgb({{colors.outline.default.rgb_csv}}) none
+    perm_r: rgb({{colors.tertiary.default.rgb_csv}}) none
+    perm_w: rgb({{colors.error.default.rgb_csv}}) none
+    perm_x: rgb({{colors.primary.default.rgb_csv}}) none
+    device_id_major: rgb({{colors.on_surface_variant.default.rgb_csv}}) none
+    device_id_minor: rgb({{colors.on_surface_variant.default.rgb_csv}}) none
+    device_id_sep: rgb({{colors.outline.default.rgb_csv}}) none
+
+    git_branch: rgb({{colors.primary.default.rgb_csv}}) none bold
+    git_insertions: rgb({{colors.primary.default.rgb_csv}}) none
+    git_deletions: rgb({{colors.error.default.rgb_csv}}) none
+    git_status_current: rgb({{colors.on_surface_variant.default.rgb_csv}}) none
+    git_status_modified: rgb({{colors.tertiary.default.rgb_csv}}) none
+    git_status_new: rgb({{colors.primary.default.rgb_csv}}) none bold
+    git_status_ignored: rgb({{colors.outline.default.rgb_csv}}) none
+    git_status_conflicted: rgb({{colors.error.default.rgb_csv}}) none bold
+    git_status_other: rgb({{colors.secondary.default.rgb_csv}}) none
+    staging_area_title: rgb({{colors.tertiary.default.rgb_csv}}) none
+
+    status_normal: rgb({{colors.on_surface.default.rgb_csv}}) rgb({{colors.surface_container_high.default.rgb_csv}})
+    status_bold: rgb({{colors.primary.default.rgb_csv}}) rgb({{colors.surface_container_high.default.rgb_csv}}) bold
+    status_italic: rgb({{colors.on_surface_variant.default.rgb_csv}}) rgb({{colors.surface_container_high.default.rgb_csv}}) italic
+    status_code: rgb({{colors.tertiary.default.rgb_csv}}) rgb({{colors.surface_container_high.default.rgb_csv}})
+    status_ellipsis: rgb({{colors.on_surface_variant.default.rgb_csv}}) rgb({{colors.surface_container_high.default.rgb_csv}})
+    status_error: rgb({{colors.on_error.default.rgb_csv}}) rgb({{colors.error.default.rgb_csv}})
+    status_job: rgb({{colors.secondary.default.rgb_csv}}) rgb({{colors.surface_container_high.default.rgb_csv}})
+    purpose_normal: rgb({{colors.on_surface.default.rgb_csv}}) rgb({{colors.surface_container.default.rgb_csv}})
+    purpose_bold: rgb({{colors.primary.default.rgb_csv}}) rgb({{colors.surface_container.default.rgb_csv}}) bold
+    purpose_italic: rgb({{colors.on_surface_variant.default.rgb_csv}}) rgb({{colors.surface_container.default.rgb_csv}}) italic
+    purpose_ellipsis: rgb({{colors.on_surface_variant.default.rgb_csv}}) rgb({{colors.surface_container.default.rgb_csv}})
+    mode_command_mark: rgb({{colors.on_tertiary.default.rgb_csv}}) rgb({{colors.tertiary.default.rgb_csv}}) bold
+    flag_label: rgb({{colors.on_surface_variant.default.rgb_csv}}) none
+    flag_value: rgb({{colors.primary.default.rgb_csv}}) none bold
+
+    scrollbar_track: rgb({{colors.surface_container.default.rgb_csv}}) none
+    scrollbar_thumb: rgb({{colors.outline.default.rgb_csv}}) none
+
+    help_paragraph: rgb({{colors.on_surface.default.rgb_csv}}) none
+    help_bold: rgb({{colors.primary.default.rgb_csv}}) none bold
+    help_italic: rgb({{colors.on_surface_variant.default.rgb_csv}}) none italic
+    help_code: rgb({{colors.tertiary.default.rgb_csv}}) none
+    help_headers: rgb({{colors.secondary.default.rgb_csv}}) none bold
+    help_table_border: rgb({{colors.outline_variant.default.rgb_csv}}) none
+
+    preview: rgb({{colors.on_surface.default.rgb_csv}}) none
+    preview_title: rgb({{colors.primary.default.rgb_csv}}) none bold
+    preview_line_number: rgb({{colors.outline.default.rgb_csv}}) none
+    preview_separator: rgb({{colors.outline_variant.default.rgb_csv}}) none
+    preview_match: none rgb({{colors.tertiary_container.default.rgb_csv}})
+
+    hex_null: rgb({{colors.outline.default.rgb_csv}}) none
+    hex_ascii_graphic: rgb({{colors.primary.default.rgb_csv}}) none
+    hex_ascii_whitespace: rgb({{colors.tertiary.default.rgb_csv}}) none
+    hex_ascii_other: rgb({{colors.secondary.default.rgb_csv}}) none
+    hex_non_ascii: rgb({{colors.primary_fixed_dim.default.rgb_csv}}) none
+
+    good_to_bad_0: rgb({{colors.primary.default.rgb_csv}}) none
+    good_to_bad_1: rgb({{colors.primary.default.rgb_csv}}) none
+    good_to_bad_2: rgb({{colors.primary_fixed_dim.default.rgb_csv}}) none
+    good_to_bad_3: rgb({{colors.primary_fixed_dim.default.rgb_csv}}) none
+    good_to_bad_4: rgb({{colors.tertiary.default.rgb_csv}}) none
+    good_to_bad_5: rgb({{colors.tertiary.default.rgb_csv}}) none
+    good_to_bad_6: rgb({{colors.tertiary_fixed_dim.default.rgb_csv}}) none
+    good_to_bad_7: rgb({{colors.error.default.rgb_csv}}) none
+    good_to_bad_8: rgb({{colors.error.default.rgb_csv}}) none
+    good_to_bad_9: rgb({{colors.error.default.rgb_csv}}) none
+}

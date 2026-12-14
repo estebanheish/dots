@@ -11,6 +11,7 @@
           statusbar-home-tilde = "true";
           selection-clipboard = "clipboard";
         };
+        extraConfig = "include noctaliarc";
       };
     };
   };

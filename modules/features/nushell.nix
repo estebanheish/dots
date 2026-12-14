@@ -51,10 +51,6 @@
 
     xdg.configFile = {
       "nushell/aliases.nu".source = ../../configs/nushell/aliases.nu;
-      "nushell/themes" = {
-        source = ../../configs/nushell/themes;
-        recursive = true;
-      };
       "nushell/jujutsu-completions.nu".source = pkgs.runCommand "jujutsu-nushell-completions.nu" {nativeBuildInputs = [pkgs.jujutsu];} ''
         jj util completion nushell > "$out"
       '';
