@@ -23,7 +23,6 @@
   };
 
   boot.initrd.luks.devices."root".device = "/dev/disk/by-uuid/33e5aa0f-6a7e-4ec1-9c65-f11e811a9f79";
-  boot.initrd.luks.devices."swap".device = "/dev/disk/by-uuid/82cbf51d-35d9-4a15-bef5-2f41f0d2b651";
 
   fileSystems."/boot" = {
     device = "/dev/disk/by-uuid/BC7D-BA58";
@@ -31,8 +30,13 @@
     options = ["fmask=0077" "dmask=0077"];
   };
 
+  # Swap partition encrypted with a fresh random key on every boot: no passphrase
+  # prompt. There is no hibernation (no resume device), so nothing needs to survive.
   swapDevices = [
-    {device = "/dev/disk/by-uuid/ed92df9c-6079-4a54-b23a-fa095ab93fab";}
+    {
+      device = "/dev/disk/by-partuuid/fa461753-53af-4a75-bf8f-b2cf665e6147";
+      randomEncryption.enable = true;
+    }
   ];
 
   # Enables DHCP on each ethernet and wireless interface. In case of scripted networking

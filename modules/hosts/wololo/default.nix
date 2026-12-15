@@ -7,7 +7,6 @@
   flake.nixosModules.wololo = {pkgs, ...}: {
     imports = with inputs.nixos-raspberrypi.nixosModules; [
       raspberry-pi-5.base
-      raspberry-pi-5.page-size-16k
       raspberry-pi-5.bluetooth
 
       inputs.home-manager-rpi.nixosModules.home-manager
@@ -106,7 +105,21 @@
       group = "data";
     };
 
-    users.users.minidlna.extraGroups = ["media"];
+    # Web UI on :8096. The Pi 5 has no hardware video encoder, so transcoding is
+    # software only and slow: clients should direct play.
+    services.jellyfin = {
+      enable = true;
+      openFirewall = true;
+      group = "data";
+    };
+
+    # Shared with a friend for jellyfin; the tailnet policy limits shares to :8096.
+    services.tailscale = {
+      enable = true;
+      openFirewall = true;
+    };
+
+    users.users.minidlna.extraGroups = ["data"];
     services.minidlna = {
       enable = true;
       openFirewall = true;
@@ -123,7 +136,7 @@
     };
   };
 
-  flake.nixosConfigurations.wololo = inputs.nixos-raspberrypi.lib.nixosSystemFull {
+  flake.nixosConfigurations.wololo = inputs.nixos-raspberrypi.lib.nixosSystem {
     modules = [
       self.nixosModules.wololo
     ];

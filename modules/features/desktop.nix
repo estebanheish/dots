@@ -98,14 +98,6 @@
 
     environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
-    services.logind.settings.Login = {
-      IdleActionSec = "60m";
-    };
-
-    systemd.sleep.settings.Sleep = {
-      HibernateDelaySec = "2h";
-    };
-
     services.displayManager.noctalia-greeter = {
       enable = true;
       settings.keyboard = {

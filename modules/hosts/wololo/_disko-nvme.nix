@@ -124,7 +124,6 @@ in {
           size = "9G";
           content = {
             type = "swap";
-            resumeDevice = true;
             priority = 2;
           };
         };
