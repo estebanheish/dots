@@ -30,3 +30,11 @@ match.app_id = ["^larp[.]exe$", "^game_scarlett_master[.]exe$"]
 default_workspace = "2"
 default_fullscreen = true
 vrr = "fullscreen"
+
+# PengVIn (game window; the launcher's app id is "pengvin")
+[[window_rule]]
+match.app_id = "^pengvin-title$"
+default_workspace = "2"
+default_fullscreen = true
+vrr = "fullscreen"
+confine_pointer = true

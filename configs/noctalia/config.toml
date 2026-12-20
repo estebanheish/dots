@@ -64,7 +64,7 @@ global = true
 open_near_click_control_center = true
 
 [shell.screenshot]
-annotate = true
+annotate = false
 confirm_region = true
 skip_annotate_on_copy_save = true
 

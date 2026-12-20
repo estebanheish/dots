@@ -180,14 +180,14 @@ block_capture = true
 "Mod+Ctrl+E" = "output-focus-up"
 "Mod+Ctrl+I" = "output-focus-right"
 
-"Mod+Shift+Ctrl+Left" = "column-move-to-output-left"
-"Mod+Shift+Ctrl+Down" = "column-move-to-output-down"
-"Mod+Shift+Ctrl+Up" = "column-move-to-output-up"
-"Mod+Shift+Ctrl+Right" = "column-move-to-output-right"
-"Mod+Shift+Ctrl+H" = "column-move-to-output-left"
-"Mod+Shift+Ctrl+N" = "column-move-to-output-down"
-"Mod+Shift+Ctrl+E" = "column-move-to-output-up"
-"Mod+Shift+Ctrl+I" = "column-move-to-output-right"
+"Mod+Shift+Ctrl+Left" = "window-move-to-output-left"
+"Mod+Shift+Ctrl+Down" = "window-move-to-output-down"
+"Mod+Shift+Ctrl+Up" = "window-move-to-output-up"
+"Mod+Shift+Ctrl+Right" = "window-move-to-output-right"
+"Mod+Shift+Ctrl+H" = "window-move-to-output-left"
+"Mod+Shift+Ctrl+N" = "window-move-to-output-down"
+"Mod+Shift+Ctrl+E" = "window-move-to-output-up"
+"Mod+Shift+Ctrl+I" = "window-move-to-output-right"
 
 # move the whole workspace to the other monitor
 "Mod+Alt+Left" = "workspace-move-to-output-left"
@@ -201,8 +201,8 @@ block_capture = true
 # workspaces
 "Mod+Page_Down" = "workspace-next"
 "Mod+Page_Up" = "workspace-previous"
-"Mod+Ctrl+Page_Down" = "column-move-to-workspace-next"
-"Mod+Ctrl+Page_Up" = "column-move-to-workspace-previous"
+"Mod+Ctrl+Page_Down" = "window-move-to-workspace-next"
+"Mod+Ctrl+Page_Up" = "window-move-to-workspace-previous"
 "Mod+Shift+Page_Down" = "workspace-move-down"
 "Mod+Shift+Page_Up" = "workspace-move-up"
 
@@ -213,12 +213,12 @@ block_capture = true
 "Mod+Ctrl+0" = "zoom-reset"
 "Mod+WheelRight" = "window-focus-right"
 "Mod+WheelLeft" = "window-focus-left"
-"Mod+Ctrl+WheelRight" = "column-move-right"
-"Mod+Ctrl+WheelLeft" = "column-move-left"
+"Mod+Ctrl+WheelRight" = "window-move-right"
+"Mod+Ctrl+WheelLeft" = "window-move-left"
 "Mod+Shift+WheelDown" = "window-focus-right"
 "Mod+Shift+WheelUp" = "window-focus-left"
-"Mod+Ctrl+Shift+WheelDown" = "column-move-right"
-"Mod+Ctrl+Shift+WheelUp" = "column-move-left"
+"Mod+Ctrl+Shift+WheelDown" = "window-move-right"
+"Mod+Ctrl+Shift+WheelUp" = "window-move-left"
 
 "Mod+1" = "workspace-switch 1"
 "Mod+2" = "workspace-switch 2"
@@ -229,15 +229,15 @@ block_capture = true
 "Mod+7" = "workspace-switch 7"
 "Mod+8" = "workspace-switch 8"
 "Mod+9" = "workspace-switch 9"
-"Mod+Shift+1" = "column-move-to-workspace 1"
-"Mod+Shift+2" = "column-move-to-workspace 2"
-"Mod+Shift+3" = "column-move-to-workspace 3"
-"Mod+Shift+4" = "column-move-to-workspace 4"
-"Mod+Shift+5" = "column-move-to-workspace 5"
-"Mod+Shift+6" = "column-move-to-workspace 6"
-"Mod+Shift+7" = "column-move-to-workspace 7"
-"Mod+Shift+8" = "column-move-to-workspace 8"
-"Mod+Shift+9" = "column-move-to-workspace 9"
+"Mod+Shift+1" = "window-move-to-workspace 1"
+"Mod+Shift+2" = "window-move-to-workspace 2"
+"Mod+Shift+3" = "window-move-to-workspace 3"
+"Mod+Shift+4" = "window-move-to-workspace 4"
+"Mod+Shift+5" = "window-move-to-workspace 5"
+"Mod+Shift+6" = "window-move-to-workspace 6"
+"Mod+Shift+7" = "window-move-to-workspace 7"
+"Mod+Shift+8" = "window-move-to-workspace 8"
+"Mod+Shift+9" = "window-move-to-workspace 9"
 "Mod+Ctrl+1" = "window-move-to-workspace-silent 1"
 "Mod+Ctrl+2" = "window-move-to-workspace-silent 2"
 "Mod+Ctrl+3" = "window-move-to-workspace-silent 3"
@@ -297,7 +297,3 @@ block_capture = true
 [[scratchpad]]
 name = "main"
 layout.mode = "scrolling"
-
-# Mod+N on the workspace you're already on jumps back to the previous one
-[workspaces]
-back_and_forth = true
