@@ -15,7 +15,6 @@
       self.nixosModules.pipewire
       self.nixosModules.bluetooth
       self.nixosModules.syncthing
-      self.nixosModules.niri
       self.nixosModules.umbriel
       self.nixosModules.shell
       # self.nixosModules.hostsfile
