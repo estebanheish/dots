@@ -16,7 +16,7 @@ corner_radius = 0
 
 # tabbed columns (Mod+K): niri-style thin bar on the left instead of title tabs
 [appearance.tab_bar]
-style = "indicator"
+title_format = ""  # slots only, no titles (was style = "indicator", removed upstream)
 position = "left"
 height = 6
 gap = 4
