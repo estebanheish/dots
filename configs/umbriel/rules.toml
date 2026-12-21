@@ -38,3 +38,4 @@ default_workspace = "2"
 default_fullscreen = true
 vrr = "fullscreen"
 confine_pointer = true
+hdr = "on"
