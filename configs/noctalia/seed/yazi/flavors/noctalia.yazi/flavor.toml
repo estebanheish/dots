@@ -1,0 +1,109 @@
+# yazi flavor from the noctalia palette (Material roles, wallpaper-based).
+# Rendered by noctalia to ~/.config/yazi/flavors/noctalia.yazi/flavor.toml.
+# Layout tweaks (separators, padding glyphs) live in modules/features/yazi.nix.
+
+[mgr]
+cwd = { fg = "#bac8db", bold = true }
+
+find_keyword  = { fg = "#d5bee5", bold = true, underline = true }
+find_position = { fg = "#bac8db", bold = true }
+
+symlink_target = { fg = "#c2c7cf", italic = true }
+
+marker_copied   = { fg = "#d5bee5", bg = "#d5bee5" }
+marker_cut      = { fg = "#ffb4ab", bg = "#ffb4ab" }
+marker_marked   = { fg = "#bac8db", bg = "#bac8db" }
+marker_selected = { fg = "#9ecafc", bg = "#9ecafc" }
+
+count_copied   = { fg = "#3a2a48", bg = "#d5bee5" }
+count_cut      = { fg = "#690005", bg = "#ffb4ab" }
+count_selected = { fg = "#003256", bg = "#9ecafc" }
+
+border_style = { fg = "#42474e" }
+
+[tabs]
+active   = { fg = "#003256", bg = "#9ecafc", bold = true }
+inactive = { fg = "#c2c7cf", bg = "#111417" }
+
+[mode]
+normal_main = { fg = "#003256", bg = "#9ecafc", bold = true }
+normal_alt  = { fg = "#9ecafc", bg = "#111417" }
+select_main = { fg = "#3a2a48", bg = "#d5bee5", bold = true }
+select_alt  = { fg = "#d5bee5", bg = "#111417" }
+unset_main  = { fg = "#690005", bg = "#ffb4ab", bold = true }
+unset_alt   = { fg = "#ffb4ab", bg = "#111417" }
+
+# the hovered-file block
+[indicator]
+parent  = { fg = "#e0e2e8", bg = "#25282d" }
+current = { fg = "#d0e4ff", bg = "#144974", bold = true }
+preview = { underline = true }
+
+[status]
+perm_sep   = { fg = "#8c9199" }
+perm_type  = { fg = "#bac8db" }
+perm_read  = { fg = "#d5bee5" }
+perm_write = { fg = "#ffb4ab" }
+perm_exec  = { fg = "#9ecafc" }
+
+progress_label  = { fg = "#e0e2e8", bold = true }
+progress_normal = { fg = "#9ecafc", bg = "#111417" }
+progress_error  = { fg = "#ffb4ab", bg = "#111417" }
+
+[which]
+border          = { fg = "#9ecafc" }
+mask            = { bg = "#111417" }
+cand            = { fg = "#bac8db" }
+rest            = { fg = "#c2c7cf" }
+desc            = { fg = "#d5bee5" }
+separator_style = { fg = "#8c9199" }
+
+[confirm]
+border  = { fg = "#9ecafc" }
+title   = { fg = "#9ecafc" }
+btn_yes = { fg = "#003256", bg = "#9ecafc" }
+
+[spot]
+border   = { fg = "#9ecafc" }
+title    = { fg = "#9ecafc" }
+tbl_col  = { fg = "#bac8db" }
+tbl_cell = { fg = "#d0e4ff", bg = "#144974" }
+
+[notify]
+title_info  = { fg = "#9ecafc" }
+title_warn  = { fg = "#d5bee5" }
+title_error = { fg = "#ffb4ab" }
+
+[pick]
+border = { fg = "#9ecafc" }
+active = { fg = "#d5bee5", bold = true }
+
+[input]
+border = { fg = "#9ecafc" }
+
+[cmp]
+border = { fg = "#9ecafc" }
+active = { fg = "#d0e4ff", bg = "#144974" }
+
+[tasks]
+border  = { fg = "#9ecafc" }
+hovered = { fg = "#d5bee5", bold = true }
+
+[help]
+border  = { fg = "#9ecafc" }
+chord   = { fg = "#bac8db" }
+hovered = { fg = "#d0e4ff", bg = "#144974", bold = true }
+
+# file list colors; first match wins, so the catch-all goes last
+[filetype]
+rules = [
+	{ mime = "**/image/*", fg = "#d5bee5" },
+	{ mime = "**/{audio,video}/*", fg = "#bac8db" },
+	{ mime = "**/application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "#ffb4ab" },
+	{ mime = "**/application/{pdf,doc,rtf}", fg = "#d5bee5" },
+	{ mime = "vfs/{absent,stale}", fg = "#8c9199" },
+	{ url = "*", is = "orphan", fg = "#690005", bg = "#ffb4ab" },
+	{ url = "*", is = "exec", fg = "#9ecafc", bold = true },
+	{ url = "*/", fg = "#9ecafc", bold = true },
+	{ url = "*", fg = "#e0e2e8" },
+]

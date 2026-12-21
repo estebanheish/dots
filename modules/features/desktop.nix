@@ -112,10 +112,27 @@
       recommendedServices.enable = true;
     };
 
-    home-manager.users.${config.username} = {config, ...}: {
+    home-manager.users.${config.username} = {
+      config,
+      lib,
+      ...
+    }: {
       imports = [
         inputs.noctalia.homeModules.default
       ];
+
+      # Pre-rendered noctalia outputs for the default wallpaper (configs/noctalia/seed.sh).
+      # Copied only when missing, as real files, so noctalia can overwrite them later:
+      # a fresh machine gets working colors before noctalia ever runs.
+      home.activation.noctaliaSeed = lib.hm.dag.entryAfter ["writeBoundary"] ''
+        seed=${../../configs/noctalia/seed}
+        shopt -s globstar nullglob dotglob
+        for src in "$seed"/**; do
+          [ -f "$src" ] || continue
+          dest="${config.xdg.configHome}/''${src#"$seed"/}"
+          [ -e "$dest" ] || run install -Dm644 "$src" "$dest"
+        done
+      '';
 
       home.packages = with pkgs; [
         wl-clipboard

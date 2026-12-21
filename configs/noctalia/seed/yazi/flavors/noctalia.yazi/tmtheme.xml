@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- yazi preview syntax highlighting from the noctalia palette -->
+<plist version="1.0">
+<dict>
+  <key>name</key><string>noctalia</string>
+  <key>settings</key>
+  <array>
+    <dict><key>settings</key><dict>
+      <key>background</key><string>#000000</string>
+      <key>foreground</key><string>#e0e2e8</string>
+      <key>caret</key><string>#9ecafc</string>
+      <key>selection</key><string>#144974</string>
+      <key>lineHighlight</key><string>#111417</string>
+    </dict></dict>
+
+    <dict><key>scope</key><string>comment, punctuation.definition.comment</string>
+      <key>settings</key><dict><key>foreground</key><string>#8c9199</string><key>fontStyle</key><string>italic</string></dict></dict>
+
+    <dict><key>scope</key><string>string, markup.inline.raw</string>
+      <key>settings</key><dict><key>foreground</key><string>#d5bee5</string></dict></dict>
+
+    <dict><key>scope</key><string>constant, constant.numeric, constant.language, constant.character.escape</string>
+      <key>settings</key><dict><key>foreground</key><string>#d5bee5</string></dict></dict>
+
+    <dict><key>scope</key><string>keyword, storage, storage.type, storage.modifier</string>
+      <key>settings</key><dict><key>foreground</key><string>#9ecafc</string></dict></dict>
+
+    <dict><key>scope</key><string>entity.name.function, support.function, meta.function-call</string>
+      <key>settings</key><dict><key>foreground</key><string>#bac8db</string></dict></dict>
+
+    <dict><key>scope</key><string>entity.name.type, entity.name.class, support.type, support.class</string>
+      <key>settings</key><dict><key>foreground</key><string>#9ecafc</string></dict></dict>
+
+    <dict><key>scope</key><string>entity.name.tag, markup.heading</string>
+      <key>settings</key><dict><key>foreground</key><string>#9ecafc</string><key>fontStyle</key><string>bold</string></dict></dict>
+
+    <dict><key>scope</key><string>entity.other.attribute-name, variable.parameter</string>
+      <key>settings</key><dict><key>foreground</key><string>#bac8db</string></dict></dict>
+
+    <dict><key>scope</key><string>punctuation, keyword.operator</string>
+      <key>settings</key><dict><key>foreground</key><string>#c2c7cf</string></dict></dict>
+
+    <dict><key>scope</key><string>markup.link, markup.underline.link</string>
+      <key>settings</key><dict><key>foreground</key><string>#bac8db</string><key>fontStyle</key><string>underline</string></dict></dict>
+
+    <dict><key>scope</key><string>markup.inserted</string>
+      <key>settings</key><dict><key>foreground</key><string>#9ecafc</string></dict></dict>
+
+    <dict><key>scope</key><string>markup.deleted, invalid</string>
+      <key>settings</key><dict><key>foreground</key><string>#ffb4ab</string></dict></dict>
+  </array>
+</dict>
+</plist>

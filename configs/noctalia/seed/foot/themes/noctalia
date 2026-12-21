@@ -1,0 +1,31 @@
+# foot colors rendered by noctalia (-> ~/.config/foot/themes/noctalia).
+# The 16 ANSI slots are Material roles of the wallpaper palette instead of a
+# generated "rainbow": few hues, all with guaranteed contrast on the background.
+# Everything that uses terminal colors (nushell, lazygit, ls, git...) follows this.
+[colors-dark]
+background=000000
+foreground=e0e2e8
+
+# black is a visible gray, not the background, so "black" text/blocks still show
+regular0=25282d
+regular1=ffb4ab
+regular2=9ecafc
+regular3=d5bee5
+regular4=bac8db
+regular5=9ecafc
+regular6=d5bee5
+regular7=c2c7cf
+
+bright0=8c9199
+bright1=ffdad6
+bright2=d0e4ff
+bright3=f0dbff
+bright4=d6e4f7
+bright5=bac8db
+bright6=f0dbff
+bright7=e0e2e8
+
+selection-foreground=d0e4ff
+selection-background=144974
+cursor=003256 9ecafc
+urls=bac8db

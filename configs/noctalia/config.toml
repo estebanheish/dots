@@ -77,6 +77,12 @@ show_label = false
 [widget.privacy]
 hide_inactive = true
 
+# every machine starts with this wallpaper; picking another one in the UI writes
+# settings.toml, which overrides this. Its palette is pre-rendered in seed/.
+[wallpaper.default]
+path = "~/.dots/configs/noctalia/wallpaper.jpg"
+
+# seed.sh renders the seeds with these same settings, keep them in sync
 [theme]
 mode = "dark"
 pure_black_dark = true

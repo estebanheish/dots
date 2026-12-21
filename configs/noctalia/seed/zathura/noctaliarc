@@ -1,0 +1,37 @@
+# zathura colors rendered by noctalia (-> ~/.config/zathura/noctaliarc,
+# included from zathura.nix). recolor (dark mode for PDFs) maps the page's
+# white to the background and its black to the text color.
+set default-bg              "#000000"
+set default-fg              "#e0e2e8"
+set recolor-lightcolor      "#000000"
+set recolor-darkcolor       "#e0e2e8"
+
+set statusbar-bg            "#111417"
+set statusbar-fg            "#c2c7cf"
+set inputbar-bg             "#111417"
+set inputbar-fg             "#e0e2e8"
+
+set notification-bg         "#1a1d22"
+set notification-fg         "#e0e2e8"
+set notification-error-bg   "#ffb4ab"
+set notification-error-fg   "#690005"
+set notification-warning-bg "#d5bee5"
+set notification-warning-fg "#3a2a48"
+
+# table of contents (Tab): hovered entry = primary_container block, like yazi/broot
+set index-bg                "#000000"
+set index-fg                "#e0e2e8"
+set index-active-bg         "#144974"
+set index-active-fg         "#d0e4ff"
+
+# search matches
+set highlight-color         "rgba(213,190,229, 0.35)"
+set highlight-active-color  "rgba(158,202,252, 0.45)"
+set highlight-fg            "#003256"
+
+set completion-bg           "#111417"
+set completion-fg           "#e0e2e8"
+set completion-group-bg     "#1a1d22"
+set completion-group-fg     "#bac8db"
+set completion-highlight-bg "#144974"
+set completion-highlight-fg "#d0e4ff"
