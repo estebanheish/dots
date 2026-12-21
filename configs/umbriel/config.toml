@@ -14,12 +14,13 @@ enabled = false
 border_width = 4
 corner_radius = 0
 
-# tabbed columns (Mod+K): niri-style thin bar on the left instead of title tabs
+# tabbed columns (Mod+K): tab bar on top with window titles
 [appearance.tab_bar]
-title_format = ""  # slots only, no titles (was style = "indicator", removed upstream)
-position = "left"
-height = 6
-gap = 4
+position = "top"
+height = 28
+attach = "joined"         # sits against the window border, no gap
+font = "sans 12"
+title_format = "{title}"
 corner_radius = 2
 
 # ==============================================================================
